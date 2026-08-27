@@ -3,46 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineDestaque - Trabalho de Escola</title>
+    <title>FlixEscola - Plataforma de Filmes</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Menu Superior -->
     <header class="navbar">
-        <div class="logo">CineClassics</div>
-        <nav>
-            <a href="#">Início</a>
-            <a href="#">Sobre o Filme</a>
-            <a href="#">Elenco</a>
+        <div class="logo">FLIXESCOLA</div>
+        <nav class="nav-links">
+            <a href="#" class="active">Início</a>
+            <a href="#">Séries</a>
+            <a href="#">Filmes</a>
+            <a href="#">Bombando</a>
+            <a href="#">Minha Lista</a>
         </nav>
     </header>
 
-    <main class="container">
-        <div class="card-filme">
-            <div class="capa">
-                <img src="https://picsum.photos/300/450" alt="Pôster do Filme">
-            </div>
-            
-            <div class="info">
-                <span class="tag">Ficção Científica</span>
-                <h1>O Mistério do Tempo</h1>
-                <p class="subtitulo">2026 • 2h 15min • Classificação: 12 anos</p>
-                
-                <div class="avaliacao">
-                    <span class="estrela">★</span> 9.2 / 10
-                </div>
-
-                <p class="sinopse">
-                    Uma jornada épica através de dimensões desconhecidas. Quando um grupo de estudantes descobre um dispositivo antigo no laboratório da escola, eles precisam decifrar códigos do passado para salvar o futuro da humanidade.
-                </p>
-
-                <div class="botoes">
-                    <button class="btn btn-principal">Assistir Trailer</button>
-                    <button class="btn btn-secundario">Ver Ficha Técnica</button>
-                </div>
+    <!-- Destaque Principal (Banner Netflix) -->
+    <section class="banner">
+        <div class="banner-content">
+            <span class="badge">SÉRIE ORIGINAL</span>
+            <h1 class="banner-title">O Código Misterioso</h1>
+            <p class="banner-description">
+                Um grupo de estudantes descobre um segredo oculto nos servidores da escola que pode mudar o rumo da tecnologia mundial.
+            </p>
+            <div class="banner-buttons">
+                <button class="btn btn-play">▶ Assistir</button>
+                <button class="btn btn-info">ℹ Mais Informações</button>
             </div>
         </div>
-    </main>
+        <div class="banner-fade"></div>
+    </section>
+
+    <!-- Fileira 1 de Filmes -->
+    <section class="row">
+        <h2 class="row-title">Populares na FlixEscola</h2>
+        <div class="row-posters">
+            <img src="https://picsum.photos/300/450?random=1" alt="Filme 1" class="poster">
+            <img src="https://picsum.photos/300/450?random=2" alt="Filme 2" class="poster">
+            <img src="https://picsum.photos/300/450?random=3" alt="Filme 3" class="poster">
+            <img src="https://picsum.photos/300/450?random=4" alt="Filme 4" class="poster">
+            <img src="https://picsum.photos/300/450?random=5" alt="Filme 5" class="poster">
+            <img src="https://picsum.photos/300/450?random=6" alt="Filme 6" class="poster">
+        </div>
+    </section>
+
+    <!-- Fileira 2 de Filmes -->
+    <section class="row">
+        <h2 class="row-title">Em Alta</h2>
+        <div class="row-posters">
+            <img src="https://picsum.photos/300/450?random=7" alt="Filme 7" class="poster">
+            <img src="https://picsum.photos/300/450?random=8" alt="Filme 8" class="poster">
+            <img src="https://picsum.photos/300/450?random=9" alt="Filme 9" class="poster">
+            <img src="https://picsum.photos/300/450?random=10" alt="Filme 10" class="poster">
+            <img src="https://picsum.photos/300/450?random=11" alt="Filme 11" class="poster">
+            <img src="https://picsum.photos/300/450?random=12" alt="Filme 12" class="poster">
+        </div>
+    </section>
 
 </body>
 </html>

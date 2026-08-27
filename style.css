@@ -11,7 +11,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Header Estilo Netflix */
+/* Header */
 .navbar {
     position: fixed;
     top: 0;
@@ -20,16 +20,16 @@ body {
     padding: 0 4%;
     display: flex;
     align-items: center;
-    background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
     z-index: 100;
 }
 
 .logo {
-    color: #e50914;
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-right: 40px;
+    color: #00d26a;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
 .nav-links a {
@@ -41,54 +41,13 @@ body {
 }
 
 .nav-links a:hover, .nav-links a.active {
-    color: #ffffff;
-    font-weight: bold;
+    color: #00d26a;
 }
 
-/* Banner Principal */
-.banner {
-    position: relative;
-    height: 75vh;
-    background-image: linear-gradient(to right, rgba(0,0,0,0.8), transparent 70%), url('https://picsum.photos/1200/600?random=100');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    padding-left: 4%;
-}
-
-.banner-content {
-    max-width: 500px;
-    z-index: 10;
-}
-
-.badge {
-    color: #e50914;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.banner-title {
-    font-size: 48px;
-    margin: 10px 0;
-}
-
-.banner-description {
-    font-size: 16px;
-    line-height: 1.4;
-    color: #cccccc;
-    margin-bottom: 20px;
-}
-
-.banner-buttons {
-    display: flex;
-    gap: 12px;
-}
-
+/* Botões */
 .btn {
-    padding: 10px 24px;
-    font-size: 16px;
+    padding: 10px 20px;
+    font-size: 14px;
     font-weight: bold;
     border: none;
     border-radius: 4px;
@@ -101,13 +60,66 @@ body {
 }
 
 .btn-play {
-    background-color: #ffffff;
+    background-color: #00d26a;
     color: #000000;
 }
 
 .btn-info {
     background-color: rgba(109, 109, 110, 0.7);
     color: #ffffff;
+}
+
+.btn-login {
+    background-color: #00d26a;
+    color: #000000;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+}
+
+/* Banner */
+.banner {
+    position: relative;
+    height: 75vh;
+    background-image: linear-gradient(to right, rgba(0,0,0,0.85), transparent 70%), url('https://picsum.photos/1200/600?random=100');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding-left: 4%;
+    transition: background-image 0.5s ease;
+}
+
+.banner-content {
+    max-width: 500px;
+    z-index: 10;
+}
+
+.badge {
+    color: #00d26a;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.banner-title {
+    font-size: 42px;
+    margin: 10px 0;
+}
+
+.banner-description {
+    font-size: 15px;
+    line-height: 1.4;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+.banner-buttons {
+    display: flex;
+    gap: 12px;
 }
 
 .banner-fade {
@@ -119,9 +131,58 @@ body {
     background: linear-gradient(180deg, transparent, #141414);
 }
 
-/* Carrossel de Filmes */
+/* Modal Login */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    background: #181818;
+    padding: 40px;
+    border-radius: 8px;
+    position: relative;
+    width: 320px;
+    box-shadow: 0 0 20px rgba(0, 210, 106, 0.2);
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    border: 1px solid #333;
+    background: #222;
+    color: #fff;
+}
+
+.btn-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Posteres */
 .row {
-    padding: 20px 0 20px 4%;
+    padding: 20px 0 40px 4%;
 }
 
 .row-title {
@@ -131,26 +192,39 @@ body {
 
 .row-posters {
     display: flex;
-    gap: 10px;
+    gap: 15px;
     overflow-x: auto;
     padding: 10px 0;
 }
 
-/* Esconde a barra de rolagem mas permite rolar */
-.row-posters::-webkit-scrollbar {
-    display: none;
+.poster-card {
+    cursor: pointer;
+    transition: transform 0.3s;
+    min-width: 160px;
 }
 
-.poster {
+.poster-card img {
     width: 160px;
     height: 240px;
     object-fit: cover;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: transform 0.3s ease;
+    border-radius: 6px;
 }
 
-.poster:hover {
-    transform: scale(1.15);
-    z-index: 20;
+.poster-card:hover {
+    transform: scale(1.08);
+}
+
+.poster-title {
+    font-size: 13px;
+    margin-top: 8px;
+    color: #ccc;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+.user-profile {
+    color: #00d26a;
+    font-weight: bold;
 }

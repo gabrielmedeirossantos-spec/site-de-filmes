@@ -3,64 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlixEscola - Plataforma de Filmes</title>
+    <title>CineStream - Sua Plataforma de Filmes</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Menu Superior -->
+    <!-- Modal de Login -->
+    <div class="modal-overlay" id="modalLogin">
+        <div class="modal-box">
+            <h2>Entrar no CineStream</h2>
+            <form id="formLogin">
+                <input type="text" id="usuario" placeholder="Usuário ou E-mail" required>
+                <input type="password" id="senha" placeholder="Senha" required>
+                <button type="submit" class="btn btn-play btn-block">Acessar</button>
+            </form>
+            <button class="btn-close" onclick="fecharLogin()">✕</button>
+        </div>
+    </div>
+
+    <!-- Header -->
     <header class="navbar">
-        <div class="logo">FLIXESCOLA</div>
+        <div class="logo">CINESTREAM</div>
         <nav class="nav-links">
             <a href="#" class="active">Início</a>
-            <a href="#">Séries</a>
-            <a href="#">Filmes</a>
-            <a href="#">Bombando</a>
+            <a href="#">Em Alta</a>
+            <a href="#">Categorias</a>
             <a href="#">Minha Lista</a>
         </nav>
+        <div class="user-menu">
+            <button class="btn btn-login" id="btnLogin" onclick="abrirLogin()">Entrar</button>
+            <span class="user-profile hidden" id="userProfile">👤 Olá, Aluno!</span>
+        </div>
     </header>
 
-    <!-- Destaque Principal (Banner Netflix) -->
+    <!-- Banner Destaque -->
     <section class="banner">
         <div class="banner-content">
-            <span class="badge">SÉRIE ORIGINAL</span>
-            <h1 class="banner-title">O Código Misterioso</h1>
-            <p class="banner-description">
+            <span class="badge">DESTAQUE DA SEMANA</span>
+            <h1 class="banner-title" id="bannerTitulo">O Código Misterioso</h1>
+            <p class="banner-description" id="bannerDesc">
                 Um grupo de estudantes descobre um segredo oculto nos servidores da escola que pode mudar o rumo da tecnologia mundial.
             </p>
             <div class="banner-buttons">
-                <button class="btn btn-play">▶ Assistir</button>
-                <button class="btn btn-info">ℹ Mais Informações</button>
+                <button class="btn btn-play" onclick="reproduzirFilme('O Código Misterioso')">▶ Assistir</button>
+                <button class="btn btn-info" onclick="mostrarInfo('O Código Misterioso')">ℹ Mais Informações</button>
             </div>
         </div>
         <div class="banner-fade"></div>
     </section>
 
-    <!-- Fileira 1 de Filmes -->
+    <!-- Catálogo -->
     <section class="row">
-        <h2 class="row-title">Populares na FlixEscola</h2>
+        <h2 class="row-title">Lançamentos Recomendados</h2>
         <div class="row-posters">
-            <img src="https://picsum.photos/300/450?random=1" alt="Filme 1" class="poster">
-            <img src="https://picsum.photos/300/450?random=2" alt="Filme 2" class="poster">
-            <img src="https://picsum.photos/300/450?random=3" alt="Filme 3" class="poster">
-            <img src="https://picsum.photos/300/450?random=4" alt="Filme 4" class="poster">
-            <img src="https://picsum.photos/300/450?random=5" alt="Filme 5" class="poster">
-            <img src="https://picsum.photos/300/450?random=6" alt="Filme 6" class="poster">
+            <div class="poster-card" onclick="selecionarFilme('A Rota do Espaço', 'Uma expedição além do sistema solar revela anomalias impressionantes.', 'https://picsum.photos/300/450?random=1')">
+                <img src="https://picsum.photos/300/450?random=1" alt="A Rota do Espaço">
+                <div class="poster-title">A Rota do Espaço</div>
+            </div>
+            <div class="poster-card" onclick="selecionarFilme('Conexão Perdida', 'Hackers tentam restabelecer a rede em um mundo sem internet.', 'https://picsum.photos/300/450?random=2')">
+                <img src="https://picsum.photos/300/450?random=2" alt="Conexão Perdida">
+                <div class="poster-title">Conexão Perdida</div>
+            </div>
+            <div class="poster-card" onclick="selecionarFilme('O Enigma', 'Pistas antigas levam a um tesouro escondido no centro da cidade.', 'https://picsum.photos/300/450?random=3')">
+                <img src="https://picsum.photos/300/450?random=3" alt="O Enigma">
+                <div class="poster-title">O Enigma</div>
+            </div>
+            <div class="poster-card" onclick="selecionarFilme('Projeto Futuro', 'Cientistas criam uma inteligência artificial capaz de prever o amanhã.', 'https://picsum.photos/300/450?random=4')">
+                <img src="https://picsum.photos/300/450?random=4" alt="Projeto Futuro">
+                <div class="poster-title">Projeto Futuro</div>
+            </div>
         </div>
     </section>
 
-    <!-- Fileira 2 de Filmes -->
-    <section class="row">
-        <h2 class="row-title">Em Alta</h2>
-        <div class="row-posters">
-            <img src="https://picsum.photos/300/450?random=7" alt="Filme 7" class="poster">
-            <img src="https://picsum.photos/300/450?random=8" alt="Filme 8" class="poster">
-            <img src="https://picsum.photos/300/450?random=9" alt="Filme 9" class="poster">
-            <img src="https://picsum.photos/300/450?random=10" alt="Filme 10" class="poster">
-            <img src="https://picsum.photos/300/450?random=11" alt="Filme 11" class="poster">
-            <img src="https://picsum.photos/300/450?random=12" alt="Filme 12" class="poster">
-        </div>
-    </section>
-
+    <script src="script.js"></script>
 </body>
 </html>
